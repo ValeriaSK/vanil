@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ваниль — тёплая кофейня с душой</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================= -->
+<!-- НАБОР МАЛЕНЬКИХ РИСУНКОВ (SVG) -->
+<!-- ============================= -->
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+  <!-- ваниль: цветочек + стручок -->
+  <symbol id="i-vanilla" viewBox="0 0 32 32">
+    <g stroke="#9f4f69" stroke-width="1.5" stroke-linecap="round" fill="none">
+      <path d="M9 27q8-3 15-1"/>
+      <path d="M12 24q7-3 12-1"/>
+    </g>
+    <g fill="#f3dce2" stroke="#9f4f69" stroke-width="1.4">
+      <circle cx="15" cy="8" r="3.4"/>
+      <circle cx="9.5" cy="12" r="3.4"/>
+      <circle cx="20.5" cy="12" r="3.4"/>
+      <circle cx="11.5" cy="17.5" r="3.4"/>
+      <circle cx="18.5" cy="17.5" r="3.4"/>
+    </g>
+    <circle cx="15" cy="13" r="2.2" fill="#e9c46a"/>
+  </symbol>
+
+  <symbol id="i-choco" viewBox="0 0 32 32">
+    <g transform="rotate(-4 16 16)">
+      <rect x="7" y="10" width="18" height="13" rx="2" fill="#8a5a44" stroke="#6b4234" stroke-width="1.4"/>
+      <path d="M16 10v13M7 16.5h18" stroke="#f8f5f2" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-straw" viewBox="0 0 32 32">
+    <path d="M16 28C10 24 7 19 7 14h18c0 5-3 10-9 14z" fill="#e27d8f" stroke="#b75f7b" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M11 14l5-3 5 3-3 2h-4z" fill="#7fa06f" stroke="#5f7f52" stroke-width="1.2"/>
+    <path d="M16 11V8" stroke="#5f7f52" stroke-width="1.4" stroke-linecap="round"/>
+    <g fill="#ffffff" opacity="0.8">
+      <circle cx="12" cy="18" r="0.9"/><circle cx="16" cy="20" r="0.9"/>
+      <circle cx="20" cy="18" r="0.9"/><circle cx="16" cy="24" r="0.9"/>
+    </g>
+  </symbol>
+
+  <symbol id="i-banana" viewBox="0 0 32 32">
+    <path d="M9 7c-1 9 5 16 16 17-2 3-6 4-10 3C8 25 5 16 7 8z" fill="#f0d48a" stroke="#c9a35a" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M9 7L8 5M25 24l2 1" stroke="#8a6b3a" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-rasp" viewBox="0 0 32 32">
+    <g fill="#c9576f" stroke="#a03e58" stroke-width="1.2">
+      <circle cx="12" cy="13" r="3.6"/><circle cx="20" cy="13" r="3.6"/>
+      <circle cx="9" cy="18" r="3.6"/><circle cx="16" cy="18" r="3.6"/><circle cx="23" cy="18" r="3.6"/>
+      <circle cx="12.5" cy="23" r="3.6"/><circle cx="19.5" cy="23" r="3.6"/>
+      <circle cx="16" cy="27" r="3.4"/>
+    </g>
+    <path d="M12 9l4-3 4 3-2.5 2h-3z" fill="#7fa06f" stroke="#5f7f52" stroke-width="1.1"/>
+  </symbol>
+
+  <symbol id="i-lemon" viewBox="0 0 32 32">
+    <path d="M6 19a10 10 0 0 1 20 0z" fill="#f4d97b" stroke="#cfa94e" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M16 19V10M16 19l-6.5-6M16 19l6.5-6" stroke="#fbf0cf" stroke-width="1.3"/>
+  </symbol>
+
+  <symbol id="i-mint" viewBox="0 0 32 32">
+    <path d="M16 27V9" stroke="#5f7f52" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M16 15c-6 0-9-3-9-8 5 0 9 3 9 8z" fill="#8fbf82" stroke="#5f7f52" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M16 15c6 0 9-3 9-8-5 0-9 3-9 8z" fill="#a5cf98" stroke="#5f7f52" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M16 23c-4.5 0-7-2-7-6 4 0 7 2 7 6z" fill="#a5cf98" stroke="#5f7f52" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M16 23c4.5 0 7-2 7-6-4 0-7 2-7 6z" fill="#8fbf82" stroke="#5f7f52" stroke-width="1.3" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="i-peach" viewBox="0 0 32 32">
+    <circle cx="16" cy="18" r="9" fill="#f2b28a" stroke="#cf8a5e" stroke-width="1.4"/>
+    <path d="M14 10c-2 4-2 12 0 16" stroke="#cf8a5e" stroke-width="1.2" fill="none"/>
+    <path d="M16 9c1-3 4-4 7-3-1 3-4 4-7 3z" fill="#7fa06f" stroke="#5f7f52" stroke-width="1.2"/>
+  </symbol>
+
+  <symbol id="i-caramel" viewBox="0 0 32 32">
+    <rect x="11" y="12" width="10" height="10" rx="2.5" fill="#d99a4e" stroke="#a86f2f" stroke-width="1.4"/>
+    <path d="M11 17l-5-4c1 3 1 5 0 8z" fill="#e5b878" stroke="#a86f2f" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M21 17l5-4c-1 3-1 5 0 8z" fill="#e5b878" stroke="#a86f2f" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M14 15.5h4" stroke="#f6e3c5" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-citrus" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="9.5" fill="#f5b06a" stroke="#cf8a3e" stroke-width="1.5"/>
+    <circle cx="16" cy="16" r="7" fill="#f9cf9a"/>
+    <path d="M16 9v14M9 16h14M11 11l10 10M21 11l-10 10" stroke="#f5b06a" stroke-width="1.2"/>
+  </symbol>
+
+  <symbol id="i-berries" viewBox="0 0 32 32">
+    <circle cx="11" cy="19" r="5.5" fill="#6f6a99" stroke="#544f7d" stroke-width="1.3"/>
+    <path d="M11 13.5l-1.8-2h3.6z" fill="#544f7d"/>
+    <circle cx="21" cy="16" r="4.5" fill="#a03e58" stroke="#7d2c42" stroke-width="1.3"/>
+    <circle cx="19" cy="24" r="4" fill="#c9576f" stroke="#a03e58" stroke-width="1.2"/>
+    <path d="M21 11c0-3 2-5 5-5 0 3-2 5-5 5z" fill="#7fa06f" stroke="#5f7f52" stroke-width="1.1"/>
+  </symbol>
+
+  <symbol id="i-fruit" viewBox="0 0 32 32">
+    <circle cx="16" cy="18" r="8.5" fill="#d97b6f" stroke="#b0554a" stroke-width="1.4"/>
+    <path d="M16 9.5V6" stroke="#7a4a3a" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M16 9c1-3 4-4 7-3-1 3-4 4-7 3z" fill="#7fa06f" stroke="#5f7f52" stroke-width="1.2"/>
+  </symbol>
+
+  <!-- цветочек ванили — символ кофейни -->
+  <symbol id="i-flower" viewBox="0 0 32 32">
+    <g fill="#e5a9bd">
+      <circle cx="16" cy="9" r="5"/>
+      <circle cx="16" cy="23" r="5"/>
+      <circle cx="9" cy="16" r="5"/>
+      <circle cx="23" cy="16" r="5"/>
+    </g>
+    <circle cx="16" cy="16" r="3.4" fill="#fffaf7"/>
+  </symbol>
+
+  <symbol id="i-cups" viewBox="0 0 150 56">
+    <g stroke="#9f4f69" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M14 26h18l-2.5 26h-13z" fill="#f6e7e4"/>
+      <rect x="12" y="21" width="22" height="5" rx="2.5" fill="#fffaf7"/>
+      <path d="M52 18h22l-3 34h-16z" fill="#e9c6d2"/>
+      <rect x="50" y="13" width="26" height="5" rx="2.5" fill="#fffaf7"/>
+      <path d="M96 10h26l-3.5 42h-19z" fill="#b75f7b"/>
+      <rect x="94" y="5" width="30" height="5" rx="2.5" fill="#fffaf7"/>
+    </g>
+    <g font-family="Manrope, sans-serif" font-weight="600" text-anchor="middle">
+      <text x="23" y="43" font-size="9" fill="#9f4f69">S</text>
+      <text x="63" y="43" font-size="10" fill="#9f4f69">M</text>
+      <text x="109" y="43" font-size="11" fill="#ffffff">L</text>
+    </g>
+  </symbol>
+</svg>
+
+
+<!-- ============================= -->
+<!-- ПЕРВЫЙ ЭКРАН -->
+<!-- ============================= -->
+<header class="hero">
+  <div class="hero-content">
+    <svg class="hero-flower" aria-hidden="true"><use href="#i-flower"/></svg>
+    <h1>ВАНИЛЬ</h1>
+    <p>тёплая кофейня с душой</p>
+        <a class="menu-button" href="#about">УЗНАТЬ О НАС</a>
+  </div>
+
+  <!-- подсказка «листай вниз» -->
+  <div class="scroll-hint" aria-hidden="true">
+    <svg class="scroll-hint-flower"><use href="#i-flower"/></svg>
+    <span class="scroll-hint-line"></span>
+  </div>
+</header>
+
+<!-- розовая мозаика-витраж -->
+<svg class="mosaic-divider" aria-hidden="true">
+  <defs>
+    <pattern id="mosaic" width="148" height="22" patternUnits="userSpaceOnUse">
+      <rect width="148" height="22" fill="#e8d5d5"/>
+      <rect x="1" y="1" width="17" height="20" fill="#f3dce2" transform="rotate(1.2 9 11)"/>
+      <rect x="20" y="1" width="12" height="20" fill="#e2b7c6" transform="rotate(-1.6 26 11)"/>
+      <rect x="34" y="1" width="18" height="9.5" fill="#f8eef0"/>
+      <rect x="34" y="12" width="18" height="9" fill="#d9a3b4"/>
+      <rect x="54" y="1" width="11" height="20" fill="#eecfd9" transform="rotate(1.8 59 11)"/>
+      <rect x="67" y="1" width="16" height="20" fill="#f6e7e4"/>
+      <rect x="85" y="1" width="18" height="20" fill="#f8eef0"/>
+      <circle cx="94" cy="7.6" r="2.5" fill="#e5a9bd"/>
+      <circle cx="94" cy="14.4" r="2.5" fill="#e5a9bd"/>
+      <circle cx="90.6" cy="11" r="2.5" fill="#e5a9bd"/>
+      <circle cx="97.4" cy="11" r="2.5" fill="#e5a9bd"/>
+      <circle cx="94" cy="11" r="1.7" fill="#fffaf7"/>
+      <rect x="105" y="1" width="13" height="20" fill="#dfb5c3" transform="rotate(-1.3 111 11)"/>
+      <rect x="120" y="1" width="12" height="9.5" fill="#e2b7c6"/>
+      <rect x="120" y="12" width="12" height="9" fill="#f3dce2"/>
+      <rect x="134" y="1" width="13" height="20" fill="#f6e7e4" transform="rotate(1.5 140 11)"/>
+      <path d="M6 21L18 1M78 21L90 1M112 21L124 1" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#mosaic)"/>
+</svg>
+
+
+<!-- ============================= -->
+<!-- О КОФЕЙНЕ -->
+<!-- ============================= -->
+<section class="about-section" id="about">
+  <div class="about-image">
+    <div class="mosaic-frame">
+      <img loading="lazy" src="about.jpg" alt="Уютный уголок кофейни «Ваниль»">
+    </div>
+  </div>
+  <div class="about-text">
+    <h2>О кофейне</h2>
+    <p>Ваниль — небольшая кофейня, где можно спрятаться от городской суеты, выпить любимый кофе и остаться чуть дольше, чем планировалось.</p>
+    <p>У нас можно спокойно позавтракать, почитать книжку, поработать или поучиться. А можно просто зайти за любимым напитком, присесть у окна и немного побыть в своём ритме.</p>
+  </div>
+</section>
+
+
+<!-- ============================= -->
+<!-- МЕНЮ -->
+<!-- ============================= -->
+<section class="menu-section" id="menu">
+  <h2>Меню</h2>
+
+  <nav class="menu-navigation">
+    <a href="#coffee">Напитки</a>
+    <a href="#author">Авторские</a>
+    <a href="#shakes">Коктейли</a>
+    <a href="#desserts">Десерты</a>
+    <a href="#breakfast">Завтраки</a>
+    <a href="#seasonal">Сезонное</a>
+  </nav>
+
+  <!-- ========== НАПИТКИ ========== -->
+  <article class="menu-category" id="coffee">
+    <div class="category-image">
+      <div class="mosaic-frame">
+        <img loading="lazy" src="coffee.jpg" alt="Капучино, какао и матча на круглом столике у окна">
+      </div>
+    </div>
+    <div class="category-content">
+      <h3>Напитки</h3>
+      <div class="menu-item"><span>Эспрессо</span><span>170 ₽</span></div>
+      <div class="menu-item"><span>Американо</span><span>190 ₽</span></div>
+      <div class="menu-item"><span>Капучино</span><span>250 ₽</span></div>
+      <div class="menu-item"><span>Латте</span><span>270 ₽</span></div>
+      <div class="menu-item"><span>Флэт уайт</span><span>280 ₽</span></div>
+      <div class="menu-item"><span>Раф</span><span>290 ₽</span></div>
+      <div class="menu-item"><span>Какао</span><span>250 ₽</span></div>
+      <div class="menu-item"><span>Матча латте</span><span>290 ₽</span></div>
+      <div class="menu-item"><span>Чай чёрный</span><span>220 ₽</span></div>
+      <div class="menu-item"><span>Чай зелёный</span><span>220 ₽</span></div>
+      <div class="menu-item"><span>Чай фруктовый</span><span>250 ₽</span></div>
+
+      <div class="sizes-line">
+        <span>Размеры:</span>
+        <svg class="cups" role="img" aria-label="Размеры S, M и L"><use href="#i-cups"/></svg>
+      </div>
+      <p class="menu-note">Альтернативное молоко: миндальное · овсяное · банановое</p>
+    </div>
+  </article>
+
+  <!-- ========== АВТОРСКИЕ ========== -->
+  <div class="showcase-section" id="author">
+    <div class="gallery-heading">
+      <h3>Авторские</h3>
+      <p>То, что хочется попробовать хотя бы однажды.</p>
+      <svg class="deco-flower" aria-hidden="true"><use href="#i-flower"/></svg>
+    </div>
+    <div class="showcase-track">
+      <div class="showcase-card">
+        <span class="badge">советуем</span>
+        <div class="showcase-photo"><img loading="lazy" src="author-1.png" alt="Ванильное облако"></div>
+        <h4>Ванильное облако</h4>
+        <p>нежный сливочный напиток с ванилью</p>
+        <span>320 ₽</span>
+      </div>
+      <div class="showcase-card">
+        <div class="showcase-photo"><img loading="lazy" src="author-2.png" alt="Розовый латте"></div>
+        <h4>Розовый латте</h4>
+        <p>нежный латте с ягодным оттенком</p>
+        <span>320 ₽</span>
+      </div>
+      <div class="showcase-card">
+        <div class="showcase-photo"><img loading="lazy" src="author-3.png" alt="Малиновый раф"></div>
+        <h4>Малиновый раф</h4>
+        <p>сливочный раф с малиной</p>
+        <span>330 ₽</span>
+      </div>
+      <div class="showcase-card">
+        <div class="showcase-photo"><img loading="lazy" src="author-4.png" alt="Фисташковый латте"></div>
+        <h4>Фисташковый латте</h4>
+        <p>латте с нежным фисташковым вкусом</p>
+        <span>330 ₽</span>
+      </div>
+      <div class="showcase-card">
+        <div class="showcase-photo"><img loading="lazy" src="author-5.png" alt="Клубничная ваниль"></div>
+        <h4>Клубничная ваниль</h4>
+        <p>сливочный напиток с клубникой и ванилью</p>
+        <span>330 ₽</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== МОЛОЧНЫЕ КОКТЕЙЛИ ========== -->
+  <article class="menu-category reverse" id="shakes">
+    <div class="category-image">
+      <div class="mosaic-frame">
+        <img loading="lazy" src="shakes.jpg" alt="Молочный коктейль со сливками, рядом ваниль, шоколад, банан и клубника">
+      </div>
+    </div>
+    <div class="category-content">
+      <h3>Молочные коктейли</h3>
+      <p class="category-description">Один коктейль — четыре любимых вкуса.</p>
+      <div class="shake-flavors">
+        <div><svg class="fi"><use href="#i-vanilla"/></svg>Ванильный</div>
+        <div><svg class="fi"><use href="#i-choco"/></svg>Шоколадный</div>
+        <div><svg class="fi"><use href="#i-banana"/></svg>Банановый</div>
+        <div><svg class="fi"><use href="#i-straw"/></svg>Клубничный</div>
+      </div>
+      <p class="menu-price">320 ₽</p>
+      <span class="choose-note">выбирай свой вкус!</span>
+    </div>
+  </article>
+
+  <!-- ========== ДЕСЕРТЫ ========== -->
+  <article class="menu-category" id="desserts">
+    <div class="category-image">
+      <div class="mosaic-frame">
+        <img loading="lazy" src="desserts.jpg" alt="Чизкейк, лимонный тарт и фисташковый рулет на льняной салфетке">
+      </div>
+    </div>
+    <div class="category-content">
+      <h3>Десерты</h3>
+      <div class="menu-item"><span>Ванильный чизкейк</span><span>350 ₽</span></div>
+      <div class="menu-item"><span>Лимонный тарт</span><span>320 ₽</span></div>
+      <div class="menu-item"><span>Фисташковый рулет</span><span>340 ₽</span></div>
+      <div class="menu-item"><span>Малиновая тарталетка</span><span>330 ₽</span></div>
+      <div class="menu-item"><span>Шоколадный фондан</span><span>360 ₽</span></div>
+      <div class="menu-item"><span>Печенье с белым шоколадом</span><span>190 ₽</span></div>
+    </div>
+  </article>
+
+  <!-- ========== ЗАВТРАКИ ========== -->
+  <article class="menu-category reverse" id="breakfast">
+    <div class="category-image">
+      <div class="mosaic-frame">
+        <img loading="lazy" src="breakfast.jpg" alt="Завтрак и капучино на круглом столике у окна">
+      </div>
+    </div>
+    <div class="category-content">
+      <h3>Завтраки</h3>
+      <div class="menu-item"><span>Сырники</span><span>390 ₽</span></div>
+      <p class="item-description">топпинг на выбор: сметана · ванильный крем · ягодный соус</p>
+      <div class="menu-item"><span>Тост с авокадо</span><span>420 ₽</span></div>
+      <div class="menu-item"><span>Тост с лососем</span><span>490 ₽</span></div>
+      <div class="menu-item"><span>Круассан с яйцом</span><span>420 ₽</span></div>
+      <div class="menu-item"><span>Французский тост</span><span>390 ₽</span></div>
+      <div class="menu-item"><span>Ванильная овсянка</span><span>350 ₽</span></div>
+    </div>
+  </article>
+
+  <!-- ========== СЕЗОННОЕ ========== -->
+  <div class="showcase-section seasonal-showcase" id="seasonal">
+    <div class="gallery-heading">
+      <h3>Сезонное</h3>
+      <p>Лёгкие напитки для тёплых дней.</p>
+      <svg class="deco-flower" aria-hidden="true"><use href="#i-flower"/></svg>
+    </div>
+    <div class="showcase-track">
+      <div class="showcase-card">
+        <div class="showcase-photo"><img loading="lazy" src="season-1.png" alt="Лимонады"></div>
+        <h4>Лимонады</h4>
+        <div class="flavor-line">
+          <span class="flavor"><svg class="fi"><use href="#i-lemon"/></svg><svg class="fi"><use href="#i-mint"/></svg>лимон-мята</span>
+          <span class="flavor"><svg class="fi"><use href="#i-rasp"/></svg>малина</span>
+          <span class="flavor"><svg class="fi"><use href="#i-peach"/></svg>персик</span>
+        </div>
+        <span class="price">от 290 ₽</span>
+      </div>
+      <div class="showcase-card">
+        <div class="showcase-photo"><img loading="lazy" src="season-2.png" alt="Айс-латте"></div>
+        <h4>Айс-латте</h4>
+        <div class="flavor-line">
+          <span class="flavor"><svg class="fi"><use href="#i-vanilla"/></svg>ваниль</span>
+          <span class="flavor"><svg class="fi"><use href="#i-caramel"/></svg>карамель</span>
+          <span class="flavor"><svg class="fi"><use href="#i-straw"/></svg>клубника</span>
+        </div>
+        <span class="price">от 310 ₽</span>
+      </div>
+      <div class="showcase-card">
+        <div class="showcase-photo"><img loading="lazy" src="season-3.png" alt="Холодный чай"></div>
+        <h4>Холодный чай</h4>
+        <div class="flavor-line">
+          <span class="flavor"><svg class="fi"><use href="#i-peach"/></svg>персик</span>
+          <span class="flavor"><svg class="fi"><use href="#i-citrus"/></svg>цитрус</span>
+          <span class="flavor"><svg class="fi"><use href="#i-berries"/></svg>лесные ягоды</span>
+          <span class="flavor"><svg class="fi"><use href="#i-fruit"/></svg>фруктовый</span>
+        </div>
+        <span class="price">от 280 ₽</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- розовая мозаика-витраж -->
+<svg class="mosaic-divider" aria-hidden="true">
+  <rect width="100%" height="100%" fill="url(#mosaic)"/>
+</svg>
+
+
+<!-- ============================= -->
+<!-- КОНТАКТЫ -->
+<!-- ============================= -->
+<section class="contacts-section" id="contacts">
+  <div class="contacts-heading">
+    <svg class="contacts-flower" aria-hidden="true"><use href="#i-flower"/></svg>
+    <h2>Заглядывайте в гости!</h2>
+    <p>Будем рады увидеться — хоть на кофе, хоть на долгий завтрак.</p>
+  </div>
+  <div class="contacts-grid">
+    <div class="contacts-info">
+      <div class="contact-block">
+        <h3>АДРЕС</h3>
+        <p>ул. Ванильная, 18<br>Москва</p>
+      </div>
+      <div class="contact-block">
+        <h3>МЫ РАБОТАЕМ</h3>
+        <p>Пн–Пт — 08:00–22:00<br>Сб–Вс — 09:00–23:00</p>
+      </div>
+      <div class="contact-block">
+        <h3>СВЯЗАТЬСЯ</h3>
+        <a href="tel:+79990000000">+7 (999) 000-00-00</a>
+        <a href="mailto:hello@vanil-cafe.ru">hello@vanil-cafe.ru</a>
+      </div>
+      <div class="contact-block">
+        <h3>МЫ В СОЦСЕТЯХ</h3>
+        <div class="social-links">
+          <a href="#">ВКонтакте</a>
+          <a href="#">Telegram</a>
+        </div>
+      </div>
+    </div>
+        <div class="map-container">
+      <div class="mosaic-frame map-frame">
+        <div class="map-placeholder">
+          <div class="map-pin">✦</div>
+          <p>ул. Ванильная, 18</p>
+          <span>здесь скоро появится карта</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- розовая мозаика-витраж перед подвалом -->
+<svg class="mosaic-divider" aria-hidden="true">
+  <rect width="100%" height="100%" fill="url(#mosaic)"/>
+</svg>
+
+
+<!-- ============================= -->
+<!-- ПОДВАЛ -->
+<!-- ============================= -->
+<footer class="footer">
+  <svg class="footer-flower" aria-hidden="true"><use href="#i-flower"/></svg>
+  <div>ВАНИЛЬ</div>
+  <p>ул. Ванильная, 18</p>
+  <p>тёплая кофейня с душой</p>
+</footer>
+
+<!-- живые витрины + плавное появление блоков -->
+<script>
+/* 1) центральный напиток в витринах */
+document.querySelectorAll('.showcase-track').forEach(function (track) {
+  var cards = track.querySelectorAll('.showcase-card');
+  function update() {
+    var rect = track.getBoundingClientRect();
+    var center = rect.left + rect.width / 2;
+    var best = null;
+    var bestDist = Infinity;
+    cards.forEach(function (card) {
+      var r = card.getBoundingClientRect();
+      var dist = Math.abs(r.left + r.width / 2 - center);
+      if (dist < bestDist) { bestDist = dist; best = card; }
+    });
+    cards.forEach(function (card) {
+      card.classList.toggle('is-center', card === best);
+    });
+  }
+  track.addEventListener('scroll', function () { requestAnimationFrame(update); });
+  window.addEventListener('resize', update);
+  update();
+});
+
+/* 2) блоки плавно появляются при прокрутке */
+var revealEls = document.querySelectorAll('.menu-section > h2, .menu-navigation, .about-image, .about-text, .menu-category, .showcase-section, .contacts-heading, .contacts-info, .map-container');
+revealEls.forEach(function (el) { el.classList.add('reveal'); });
+
+var observer = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+revealEls.forEach(function (el) { observer.observe(el); });
+</script>
+
+</body>
+</html>

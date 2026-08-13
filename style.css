@@ -1,0 +1,1014 @@
+@import url('https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* лёгкий цветочный узор на фоне всего сайта */
+body {
+  font-family: 'Manrope', sans-serif;
+  color: #4a4141;
+  background-color: #f8f5f2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='%23d9a3b4' fill-opacity='0.13'%3E%3Ccircle cx='40' cy='34' r='5'/%3E%3Ccircle cx='40' cy='46' r='5'/%3E%3Ccircle cx='34' cy='40' r='5'/%3E%3Ccircle cx='46' cy='40' r='5'/%3E%3C/g%3E%3Ccircle cx='40' cy='40' r='3' fill='%23e9c46a' fill-opacity='0.16'/%3E%3Cg fill='%23d9a3b4' fill-opacity='0.09'%3E%3Ccircle cx='116' cy='110' r='4'/%3E%3Ccircle cx='116' cy='120' r='4'/%3E%3Ccircle cx='111' cy='115' r='4'/%3E%3Ccircle cx='121' cy='115' r='4'/%3E%3C/g%3E%3Ccircle cx='116' cy='115' r='2.4' fill='%23e9c46a' fill-opacity='0.12'/%3E%3C/svg%3E");
+}
+
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* если выделить текст на сайте — он подсветится нежно-розовым */
+::selection {
+  background-color: #e9c6d2;
+  color: #4a4141;
+}
+
+/* аккуратная рамка у ссылок и кнопок,
+   если листать сайт с клавиатуры */
+a:focus-visible,
+.menu-button:focus-visible {
+  outline: 2px solid #b75f7b;
+  outline-offset: 3px;
+}
+
+/* блоки плавно появляются при прокрутке */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* если у пользователя выключены анимации — не мешаем */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================
+ПЕРВЫЙ ЭКРАН
+========================= */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image:
+    linear-gradient(rgba(35, 25, 30, 0.5), rgba(35, 25, 30, 0.5)),
+    url("hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-content {
+  padding: 30px;
+}
+
+/* цветок ванили над названием */
+.hero-flower {
+  display: block;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 16px;
+}
+
+h1,
+h2 {
+  font-family: 'Forum', serif;
+  font-weight: 400;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(70px, 12vw, 150px);
+  color: #ffffff;
+}
+
+.hero p {
+  margin-top: 15px;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.menu-button {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 16px 30px;
+  background-color: #b75f7b;
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+.menu-button:hover {
+  background-color: #8f405b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(143, 64, 91, 0.35);
+}
+
+/* подсказка «листай вниз» */
+.scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.scroll-hint-flower {
+  width: 22px;
+  height: 22px;
+  opacity: 0.9;
+}
+
+.scroll-hint-line {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.8));
+}
+
+/* =========================
+МОЗАИКА-ВИТРАЖ
+========================= */
+.mosaic-divider {
+  display: block;
+  width: 100%;
+  height: 22px;
+}
+
+/* =========================
+МОЗАИЧНАЯ РАМКА ДЛЯ ФОТО
+========================= */
+.mosaic-frame {
+  position: relative;
+  padding: 12px;
+  border-radius: 18px;
+  box-shadow: 0 14px 30px rgba(120, 70, 90, 0.18);
+}
+
+/* мозаика отдельным слоем — чтобы можно было
+   сделать её ярче, не задевая фотографию */
+.mosaic-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='22' viewBox='0 0 148 22'%3E%3Crect width='148' height='22' fill='%23e8d5d5'/%3E%3Crect x='1' y='1' width='17' height='20' fill='%23f3dce2' transform='rotate(1.2 9 11)'/%3E%3Crect x='20' y='1' width='12' height='20' fill='%23e2b7c6' transform='rotate(-1.6 26 11)'/%3E%3Crect x='34' y='1' width='18' height='9.5' fill='%23f8eef0'/%3E%3Crect x='34' y='12' width='18' height='9' fill='%23d9a3b4'/%3E%3Crect x='54' y='1' width='11' height='20' fill='%23eecfd9' transform='rotate(1.8 59 11)'/%3E%3Crect x='67' y='1' width='16' height='20' fill='%23f6e7e4'/%3E%3Crect x='85' y='1' width='18' height='20' fill='%23f8eef0'/%3E%3Ccircle cx='94' cy='7.6' r='2.5' fill='%23e5a9bd'/%3E%3Ccircle cx='94' cy='14.4' r='2.5' fill='%23e5a9bd'/%3E%3Ccircle cx='90.6' cy='11' r='2.5' fill='%23e5a9bd'/%3E%3Ccircle cx='97.4' cy='11' r='2.5' fill='%23e5a9bd'/%3E%3Ccircle cx='94' cy='11' r='1.7' fill='%23fffaf7'/%3E%3Crect x='105' y='1' width='13' height='20' fill='%23dfb5c3' transform='rotate(-1.3 111 11)'/%3E%3Crect x='120' y='1' width='12' height='9.5' fill='%23e2b7c6'/%3E%3Crect x='120' y='12' width='12' height='9' fill='%23f3dce2'/%3E%3Crect x='134' y='1' width='13' height='20' fill='%23f6e7e4' transform='rotate(1.5 140 11)'/%3E%3Cpath d='M6 21L18 1M78 21L90 1M112 21L124 1' stroke='rgba(255,255,255,0.4)' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: 148px 22px;
+}
+
+.mosaic-frame img {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* рамка в «О кофейне» — толще и ярче остальных */
+.about-image .mosaic-frame {
+  padding: 20px;
+  border-radius: 24px;
+}
+
+.about-image .mosaic-frame::before {
+  background-size: 200px 30px;
+  filter: saturate(1.6) brightness(1.05);
+}
+
+/* =========================
+О КОФЕЙНЕ (размеры оставляем —
+это самый «тихий» раздел)
+========================= */
+.about-section {
+  min-height: 650px;
+  padding: 100px 10%;
+  display: flex;
+  align-items: center;
+  gap: 9%;
+}
+
+.about-image {
+  width: 48%;
+  flex-shrink: 0;
+}
+
+.about-image img {
+  height: 520px;
+  object-fit: cover;
+}
+
+.about-text {
+  max-width: 560px;
+}
+
+.about-text h2 {
+  font-size: 58px;
+  color: #9f4f69;
+  margin-bottom: 35px;
+}
+
+.about-text p {
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+/* =========================
+МЕНЮ — ОБЩЕЕ
+========================= */
+.menu-section {
+  padding: 100px 7%;
+}
+
+.menu-section > h2 {
+  text-align: center;
+  font-size: 84px;
+  color: #9f4f69;
+  margin-bottom: 45px;
+}
+
+.menu-navigation {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 80px;
+}
+
+.menu-navigation a {
+  color: #6b5a5d;
+  text-decoration: none;
+  padding: 12px 26px;
+  border: 1px solid #d8c4c5;
+  border-radius: 30px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.menu-navigation a:hover {
+  background-color: #b75f7b;
+  color: white;
+  border-color: #b75f7b;
+}
+
+/* =========================
+КАТЕГОРИИ «ФОТО + СПИСОК»
+========================= */
+.menu-category {
+  max-width: 1100px;
+  margin: 0 auto 80px;
+  display: flex;
+  align-items: stretch;
+  background-color: #fffaf7;
+  border: 1px solid #eadbd7;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: box-shadow 0.35s, opacity 0.7s ease, transform 0.7s ease;
+}
+
+.menu-category:hover {
+  box-shadow: 0 16px 34px rgba(120, 70, 90, 0.12);
+}
+
+/* мозаичная рамка вокруг карты */
+.map-frame .map-placeholder {
+  min-height: 406px;
+}
+
+.menu-category.reverse {
+  flex-direction: row-reverse;
+}
+
+.category-image {
+  width: 46%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 30px;
+}
+
+.category-image img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.category-content {
+  flex: 1;
+  padding: 45px 50px;
+}
+
+.category-content h3 {
+  font-family: 'Forum', serif;
+  font-size: 50px;
+  font-weight: 400;
+  color: #9f4f69;
+  margin-bottom: 28px;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 11px 0;
+  border-bottom: 1px solid #e5dcda;
+  font-size: 17px;
+}
+
+.menu-item span:last-child {
+  white-space: nowrap;
+  color: #9f4f69;
+  font-weight: 600;
+}
+
+.menu-note,
+.category-description,
+.item-description {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #756969;
+}
+
+.menu-note {
+  margin-top: 14px;
+}
+
+.item-description {
+  margin: -3px 0 12px;
+}
+
+/* СТАКАНЧИКИ S / M / L */
+.sizes-line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 26px;
+  font-size: 16px;
+  color: #756969;
+}
+
+.cups {
+  width: 150px;
+  height: 56px;
+}
+
+/* =========================
+КОКТЕЙЛИ
+========================= */
+.shake-flavors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.shake-flavors div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 13px;
+  background-color: #f3e5e4;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.menu-price {
+  font-size: 21px;
+  font-weight: 600;
+  color: #9f4f69;
+}
+
+.choose-note {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: 'Forum', serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+  color: #b75f7b;
+}
+
+/* =========================
+ЖИВЫЕ ВИТРИНЫ
+========================= */
+.showcase-section {
+  max-width: 1200px;
+  margin: 0 auto 90px;
+  padding: 35px 25px 15px;
+  background-color: #fdf3f2;
+  border: 1px solid #f3e2e0;
+  border-radius: 10px;
+}
+
+.gallery-heading {
+  position: relative;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.gallery-heading h3 {
+  font-family: 'Forum', serif;
+  font-size: 58px;
+  font-weight: 400;
+  color: #9f4f69;
+  margin-bottom: 8px;
+}
+
+.gallery-heading p {
+  color: #756969;
+  font-size: 17px;
+}
+
+.deco-flower {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  width: 34px;
+  height: 34px;
+  transform: rotate(18deg);
+  opacity: 0.9;
+}
+
+.showcase-track {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 25px 5px 30px;
+  scrollbar-width: thin;
+}
+
+/* если напитки помещаются на экране (сезонное) —
+   они встают по центру; если не помещаются
+   (авторские) — лента листается как обычно */
+.showcase-track .showcase-card:first-child {
+  margin-left: auto;
+}
+
+.showcase-track .showcase-card:last-child {
+  margin-right: auto;
+}
+
+.showcase-track::-webkit-scrollbar {
+  height: 5px;
+}
+
+.showcase-track::-webkit-scrollbar-track {
+  background: #f3e2e0;
+}
+
+.showcase-track::-webkit-scrollbar-thumb {
+  background: #c48799;
+  border-radius: 10px;
+}
+
+.showcase-card {
+  position: relative;
+  flex: 0 0 250px;
+  text-align: center;
+  transition: transform 0.35s ease;
+}
+
+.showcase-card:hover {
+  transform: translateY(-8px);
+}
+
+/* плашка «советуем» */
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  z-index: 2;
+  background-color: #b75f7b;
+  color: #ffffff;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  box-shadow: 0 6px 14px rgba(159, 79, 105, 0.35);
+}
+
+.showcase-photo {
+  position: relative;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* розовое размытое пятно позади напитка */
+.showcase-photo::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(219, 130, 160, 0.65) 0%, rgba(219, 130, 160, 0) 70%);
+  filter: blur(16px);
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+/* на компьютере пятно появляется при наведении */
+.showcase-card:hover .showcase-photo::before {
+  opacity: 1;
+}
+
+/* на телефоне (нет курсора) — у напитка в центре */
+@media (hover: none) {
+  .showcase-card.is-center .showcase-photo::before {
+    opacity: 1;
+  }
+}
+
+/* вырезанный напиток.
+   --s  — масштаб напитка,
+   --dy — сдвиг вверх-вниз, чтобы выровнять линию */
+.showcase-photo img {
+  position: relative;
+  z-index: 1;
+  height: calc(280px * var(--s, 1));
+  max-width: none;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 20px rgba(80, 40, 60, 0.18));
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--tilt, 0deg));
+  transition: transform 0.35s ease;
+}
+
+.showcase-card:nth-child(odd)  { --tilt: -1.2deg; }
+.showcase-card:nth-child(even) { --tilt: 1.2deg; }
+
+.showcase-card:hover img {
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(0deg) scale(1.03);
+}
+
+/* размеры и линия авторских напитков */
+#author .showcase-card:nth-child(1) { --s: 0.9;  --dy: 0px; }
+#author .showcase-card:nth-child(2) { --s: 1.7;  --dy: 0px; }
+#author .showcase-card:nth-child(3) { --s: 0.95; --dy: 42px; }
+#author .showcase-card:nth-child(4) { --s: 1.4;  --dy: 12px; }
+#author .showcase-card:nth-child(5) { --s: 1.5;  --dy: -22px; }
+
+/* размеры и линия сезонных напитков */
+#seasonal .showcase-card:nth-child(1) { --s: 1;    --dy: 26px; }
+#seasonal .showcase-card:nth-child(2) { --s: 1.05; --dy: 0px; --dx: -20px; }
+#seasonal .showcase-card:nth-child(3) { --s: 1.25; --dy: 22px; }
+
+.showcase-card h4 {
+  font-family: 'Forum', serif;
+  font-size: 27px;
+  font-weight: 400;
+  color: #9f4f69;
+  margin: 12px 0 6px;
+}
+
+.showcase-card p {
+  min-height: 48px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #756969;
+  margin-bottom: 8px;
+  padding: 0 18px;
+}
+
+.showcase-card .price {
+  font-size: 16px;
+  font-weight: 600;
+  color: #9f4f69;
+}
+
+.seasonal-showcase .showcase-photo {
+  height: 320px;
+}
+
+.seasonal-showcase .showcase-photo img {
+  height: calc(300px * var(--s, 1));
+}
+
+/* маленькие иллюстрации вкусов */
+.flavor-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  min-height: 48px;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+}
+
+.flavor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #756969;
+}
+
+.fi {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+/* =========================
+КОНТАКТЫ
+========================= */
+.contacts-section {
+  padding: 100px 8%;
+  background-color: #ebe7e4;
+}
+
+.contacts-heading {
+  max-width: 750px;
+  margin: 0 auto 70px;
+  text-align: center;
+}
+
+.contacts-flower {
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 14px;
+}
+
+.contacts-heading h2 {
+  font-size: 58px;
+  color: #9f4f69;
+  margin-bottom: 18px;
+}
+
+.contacts-heading p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #756969;
+}
+
+.contacts-grid {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 70px;
+  align-items: stretch;
+}
+
+.contacts-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px 35px;
+}
+
+.contact-block h3 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #9f4f69;
+  margin-bottom: 12px;
+}
+
+.contact-block p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #5f5555;
+}
+
+.contact-block a {
+  display: block;
+  width: fit-content;
+  margin-bottom: 7px;
+  color: #5f5555;
+  text-decoration: none;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.contact-block a:hover {
+  color: #9f4f69;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.map-container {
+  min-height: 430px;
+}
+
+.map-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #dcd9d6;
+  border: 1px solid #cfc8c5;
+}
+
+.map-pin {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background-color: #b75f7b;
+  color: white;
+  font-size: 24px;
+}
+
+.map-placeholder p {
+  font-family: 'Forum', serif;
+  font-size: 30px;
+  color: #9f4f69;
+  margin-bottom: 5px;
+}
+
+.map-placeholder span {
+  font-size: 15px;
+  color: #756969;
+}
+
+/* =========================
+ПОДВАЛ
+========================= */
+.footer {
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.footer-flower {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 10px;
+}
+
+.footer div {
+  font-family: 'Forum', serif;
+  font-size: 34px;
+  letter-spacing: 2px;
+  color: #9f4f69;
+  margin-bottom: 7px;
+}
+
+.footer p {
+  font-size: 14px;
+  color: #756969;
+}
+
+/* =========================
+МОБИЛЬНАЯ ВЕРСИЯ
+========================= */
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: 650px;
+  }
+
+  .hero-content {
+    padding: 20px;
+  }
+
+  .hero-flower {
+    width: 38px;
+    height: 38px;
+  }
+
+  h1 {
+    font-size: clamp(65px, 19vw, 100px);
+    letter-spacing: 2px;
+  }
+
+  .hero p {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .menu-button {
+    margin-top: 30px;
+  }
+
+  .mosaic-divider {
+    height: 16px;
+  }
+
+  .mosaic-frame {
+    padding: 9px;
+    border-radius: 14px;
+  }
+
+  .about-image .mosaic-frame {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .about-section {
+    padding: 70px 8%;
+    flex-direction: column;
+    gap: 45px;
+  }
+
+  .about-image {
+    width: 100%;
+  }
+
+  .about-image img {
+    height: 400px;
+  }
+
+  .about-text h2 {
+    font-size: 46px;
+    margin-bottom: 25px;
+  }
+
+  .about-text p {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  /* МЕНЮ */
+  .menu-section {
+    padding: 70px 5%;
+  }
+
+  .menu-section > h2 {
+    font-size: 58px;
+    margin-bottom: 30px;
+  }
+
+  .menu-navigation {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -5% 55px;
+    padding: 5px 5% 12px;
+    gap: 8px;
+  }
+
+  .menu-navigation a {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .menu-category,
+  .menu-category.reverse {
+    flex-direction: column;
+    margin-bottom: 55px;
+  }
+
+  .category-image {
+    width: 100%;
+    padding: 20px 20px 0;
+  }
+
+  .category-content {
+    padding: 30px 25px 35px;
+  }
+
+  .category-content h3 {
+    font-size: 42px;
+    margin-bottom: 22px;
+  }
+
+  .menu-item {
+    font-size: 16px;
+    padding: 10px 0;
+  }
+
+  .cups {
+    width: 130px;
+    height: 49px;
+  }
+
+  /* ВИТРИНЫ */
+  .showcase-section {
+    margin-bottom: 70px;
+    padding: 25px 12px 8px;
+  }
+
+  .gallery-heading h3 {
+    font-size: 48px;
+  }
+
+  .gallery-heading p {
+    font-size: 16px;
+  }
+
+    /* карусель: средний напиток — главный */
+  .showcase-track {
+    scroll-snap-type: x mandatory;
+    padding: 25px 15vw 30px;
+  }
+
+  .showcase-card {
+    flex: 0 0 70vw;
+    scroll-snap-align: center;
+    opacity: 0.35;
+    transform: scale(0.9);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+
+  .showcase-card.is-center {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  /* айс-латте на телефоне: чуть ниже и левее,
+     чтобы встать в одну линию с остальными.
+     --dy — вверх/вниз, --dx — влево/вправо */
+  #seasonal .showcase-card:nth-child(2) {
+    --dy: -20px;
+    --dx: -12px;
+  }
+
+  .showcase-photo {
+    height: 260px;
+  }
+
+  .showcase-photo img {
+    height: calc(240px * var(--s, 1));
+  }
+
+  .seasonal-showcase .showcase-photo {
+    height: 280px;
+  }
+
+  .seasonal-showcase .showcase-photo img {
+    height: calc(260px * var(--s, 1));
+  }
+
+  .showcase-photo::before {
+    width: 180px;
+    height: 180px;
+  }
+
+  /* КОНТАКТЫ */
+  .contacts-section {
+    padding: 70px 7%;
+  }
+
+  .contacts-heading {
+    margin-bottom: 50px;
+  }
+
+  .contacts-heading h2 {
+    font-size: 48px;
+  }
+
+  .contacts-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+  }
+
+  .contacts-info {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .map-container,
+  .map-placeholder {
+    min-height: 320px;
+  }
+
+  .map-frame .map-placeholder {
+    min-height: 296px;
+  }
+
+  .footer {
+    padding: 35px 20px;
+  }
+}
